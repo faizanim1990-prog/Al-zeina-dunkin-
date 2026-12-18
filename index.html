@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunkin' • Al Zeina | Menu & Barista Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dOrange: '#ff6b00',
+            dPink: '#ff3b8d',
+            dGold: '#f3c68f',
+            espresso: '#0f0a08',
+            cardBg: '#1b120e',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0f0a08;
+      color: #f8f4f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(27, 18, 14, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 198, 143, 0.16);
+    }
+    .hero-bg {
+      background: linear-gradient(180deg, rgba(15,10,8,0.45) 0%, rgba(15,10,8,0.75) 60%, #0f0a08 100%),
+                  url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased pb-24">
+
+  <!-- Navbar -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3">
+    <div class="max-w-5xl mx-auto glass rounded-full px-3 py-2 flex items-center justify-between gap-2 shadow-2xl">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-dOrange to-dPink flex items-center justify-center font-bold text-white text-xs shrink-0">D'</div>
+        <span class="font-bold text-xs sm:text-sm tracking-wide truncate text-white">DUNKIN' <span class="text-dGold">•</span> AL ZEINA</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="toggleSearchBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+        </button>
+        <button id="editPhotosBtn" class="px-2.5 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium text-dGold flex items-center gap-1" title="Edit Photos">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="hidden sm:inline">Edit Photos</span>
+        </button>
+        <button id="openCartBtn" class="px-2.5 h-8 rounded-full bg-gradient-to-r from-dOrange to-dPink text-white text-xs font-semibold flex items-center gap-1.5">
+          <span>Bag</span>
+          <span id="cartCount" class="bg-black/30 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+    <!-- Expandable Search Bar -->
+    <div id="searchWrap" class="hidden max-w-5xl mx-auto mt-2">
+      <div class="glass rounded-full px-4 py-2 flex items-center gap-2">
+        <input id="searchInput" type="text" placeholder="Search Munchkins, Matcha, Ube, Riri Roll..." class="bg-transparent w-full text-sm text-white placeholder-white/50 focus:outline-none" />
+        <button id="clearSearchBtn" class="text-xs text-dGold">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg min-h-[78vh] flex items-end pt-28 pb-12 px-4">
+    <div class="max-w-5xl mx-auto w-full">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-[11px] uppercase tracking-widest text-dGold mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-dOrange"></span>
+        Al Zeina • Al Raha Beach, Abu Dhabi
+      </div>
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight text-white mb-4">
+        Handcrafted Donuts.<br />
+        <span class="italic text-dOrange">Waterfront Brews.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-white/80 max-w-xl mb-6">
+        Freshly glazed Donut Boxes, golden Munchkins Buckets, Organic Japanese Matcha, the purple Ube line-up, and viral Riri Rolls — all in <strong class="text-white">AED (inclusive of 5% VAT)</strong>.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#menu" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-dOrange to-dPink text-white font-semibold text-sm shadow-lg">Explore Menu ↓</a>
+        <a href="#reel" class="px-5 py-2.5 rounded-full glass text-dGold font-semibold text-sm">Watch Barista Reel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barista Craft Reel -->
+  <section id="reel" class="max-w-5xl mx-auto px-4 py-12">
+    <div class="glass rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-dPink font-semibold">Barista Craft Reel</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Freshly Poured Daily</h2>
+        </div>
+        <label class="cursor-pointer px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs text-dGold font-medium">
+          Load Video File
+          <input id="videoPicker" type="file" accept="video/*" class="hidden" />
+        </label>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-black aspect-video max-h-[420px] w-full">
+        <video id="baristaVideo" src="1000192904.mp4" class="w-full h-full object-cover" playsinline controls muted loop></video>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button data-time="0" class="scene-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-dOrange/40 text-xs text-white">00:00 Milk Prep</button>
+        <button data-time="4" class="scene-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-dOrange/40 text-xs text-white">00:04 Pitcher Pour</button>
+        <button data-time="8" class="scene-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-dOrange/40 text-xs text-white">00:08 Latte Art</button>
+        <button data-time="12" class="scene-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-dOrange/40 text-xs text-white">00:12 Barista Serve</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="max-w-5xl mx-auto px-4 pt-4">
+    <div class="flex items-end justify-between gap-2 mb-4">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-dGold">Full UAE Menu</p>
+        <h2 class="font-serif text-3xl font-bold text-white">Order Favorites</h2>
+      </div>
+      <p class="text-xs text-white/50">Prices in AED (incl. 5% VAT)</p>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-5 sticky top-16 z-30 bg-espresso/90 backdrop-blur pt-2">
+      <button data-cat="All" class="cat-btn active shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-dOrange to-dPink text-white">All</button>
+      <button data-cat="Donuts & Boxes" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Donuts & Boxes</button>
+      <button data-cat="Matcha & Ube" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Matcha & Ube</button>
+      <button data-cat="Frappé & Boba" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Frappé & Boba</button>
+      <button data-cat="Hot Coffee & Chai" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Hot Coffee & Chai</button>
+      <button data-cat="Iced Coffee" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Iced Coffee</button>
+      <button data-cat="Rolls & Savory" class="cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-white/80">Rolls & Savory</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 mt-16 pt-8 border-t border-white/10 text-center">
+    <p class="text-xs text-white/50 mb-2">Dunkin' • Al Zeina, Al Raha Beach, Abu Dhabi, UAE • All prices in AED inclusive of 5% VAT</p>
+    <p class="font-serif italic text-lg text-dGold">Edited by Faiz Ahmad Khan</p>
+  </footer>
+
+  <!-- Hidden Photo Input -->
+  <input id="itemPhotoInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartOverlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-cardBg border-l border-white/10 p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-bold text-white">Your Bag</h3>
+        <button id="closeCartBtn" class="w-8 h-8 rounded-full bg-white/10 text-white">✕</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto space-y-3"></div>
+      <div class="border-t border-white/10 pt-4 mt-4 space-y-3">
+        <div class="flex justify-between text-base font-bold text-white">
+          <span>Total (incl. 5% VAT)</span>
+          <span id="cartTotal">AED 0</span>
+        </div>
+        <button id="copyOrderBtn" class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-sm font-semibold text-dGold">Copy Order Summary</button>
+        <a id="waOrderBtn" href="#" target="_blank" class="block text-center w-full py-2.5 rounded-full bg-gradient-to-r from-dOrange to-dPink text-sm font-semibold text-white">Order via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACKS = {
+      'Donuts & Boxes': 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+      'Matcha & Ube': 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80',
+      'Frappé & Boba': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80',
+      'Hot Coffee & Chai': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
+      'Iced Coffee': 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+      'Rolls & Savory': 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80',
+    };
+
+    const MENU_ITEMS = [
+      // Donuts & Boxes (Munchkins on top)
+      { id: 'munchkin-classic', name: 'Classic Munchkins Bucket (28 pcs)', cat: 'Donuts & Boxes', price: 30, badge: 'POPULAR', desc: '28 assorted classic bite-sized donut holes.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'munchkin-sig', name: 'Signature Munchkins Bucket (24 pcs)', cat: 'Donuts & Boxes', price: 39, badge: 'SIGNATURE', desc: '24 signature glazed & chocolate donut holes.', img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80' },
+      { id: 'donut-classic', name: 'Classic Donut', cat: 'Donuts & Boxes', price: 8, desc: 'Single freshly glazed classic donut.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'donut-premium', name: 'Premium Donut', cat: 'Donuts & Boxes', price: 9, desc: 'Richly frosted and sprinkled premium donut.', img: 'https://images.unsplash.com/photo-1533910534207-90f31029a78e?auto=format&fit=crop&w=800&q=80' },
+      { id: 'donut-exclusive', name: 'Exclusive Donut', cat: 'Donuts & Boxes', price: 10, desc: 'Handcrafted exclusive specialty donut.', img: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?auto=format&fit=crop&w=800&q=80' },
+      { id: 'box-half', name: 'Half Dozen Box (6 pcs)', cat: 'Donuts & Boxes', price: 40, desc: '6 freshly assorted donuts.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'box-dozen', name: 'Dozen Box (Buy 7 Get 5 Free)', cat: 'Donuts & Boxes', price: 56, badge: 'VALUE DEAL', desc: '12 assorted donuts for sharing.', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80' },
+      { id: 'box-2dozen', name: '2 Dozen Box (Buy 12 Get 12 Free)', cat: 'Donuts & Boxes', price: 96, badge: 'VALUE DEAL', desc: '24 assorted donuts for parties & office.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'festive-6', name: 'Festive Donuts Box of 6', cat: 'Donuts & Boxes', price: 45, badge: 'FESTIVE', desc: 'Limited-edition festive donuts box.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'festive-12', name: 'Festive Box of 12 + Free Keychain', cat: 'Donuts & Boxes', price: 65, badge: 'FESTIVE', desc: '12 festive donuts with complimentary keychain.', img: FALLBACKS['Donuts & Boxes'] },
+      { id: 'dream-20', name: 'Loaded Dream Donuts Box of 20', cat: 'Donuts & Boxes', price: 59, badge: 'NEW', desc: 'Box of 20 mini loaded dream donuts.', img: FALLBACKS['Donuts & Boxes'] },
+
+      // Matcha & Ube
+      { id: 'matcha-salted', name: 'Salted Caramel Matcha', cat: 'Matcha & Ube', price: 28, badge: 'ORGANIC', desc: 'Organic Japanese matcha with salted caramel.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'matcha-pea', name: 'Butterfly Pea Matcha', cat: 'Matcha & Ube', price: 28, badge: 'ORGANIC', desc: 'Layered butterfly pea flower & matcha.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'matcha-cloud', name: 'Cloud Matcha', cat: 'Matcha & Ube', price: 28, desc: 'Velvety cold foam over iced matcha.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'matcha-straw', name: 'Iced Strawberry Matcha', cat: 'Matcha & Ube', price: 26, desc: 'Sweet strawberry puree with organic matcha.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'matcha-mango', name: 'Iced Mango Matcha', cat: 'Matcha & Ube', price: 26, desc: 'Tropical mango layered with matcha.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'matcha-orig', name: 'Iced Organic Matcha', cat: 'Matcha & Ube', price: 24, desc: 'Classic iced organic Japanese matcha latte.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'ube-ein', name: 'Ube Einspanner', cat: 'Matcha & Ube', price: 23, badge: 'NEW', desc: 'Creamy purple ube topped with sweet foam.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'ube-iced', name: 'Iced Ube Latte', cat: 'Matcha & Ube', price: 23, badge: 'NEW', desc: 'Chilled vibrant purple ube latte.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'ube-coco', name: 'Ube Coconut Water', cat: 'Matcha & Ube', price: 23, desc: 'Refreshing coconut water swirled with ube.', img: FALLBACKS['Matcha & Ube'] },
+
+      // Frappé & Boba
+      { id: 'frappe-van', name: 'Madagascar Vanilla Caramel Frappé', cat: 'Frappé & Boba', price: 19, desc: 'S 19 | M 21 | L 23 (Coffee-based +5).', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'frappe-matcha', name: 'Matcha Frappé', cat: 'Frappé & Boba', price: 23, desc: 'S 23 | M 25 | L 27.', img: FALLBACKS['Matcha & Ube'] },
+      { id: 'frappe-dulce', name: 'Dulce de Leche Frappé', cat: 'Frappé & Boba', price: 21, desc: 'S 21 | M 23 | L 25.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'frappe-choc', name: 'Double Chocolate Frappé', cat: 'Frappé & Boba', price: 21, desc: 'S 21 | M 23 | L 25.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'frappe-oreo', name: 'Cookies & Cream Frappé', cat: 'Frappé & Boba', price: 21, badge: 'POPULAR', desc: 'Made with Oreo. S 21 | M 23 | L 25.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'boba-brown', name: 'Brown Sugar Bubble Tea', cat: 'Frappé & Boba', price: 21, desc: 'M 21 | L 23.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'boba-taro', name: 'Taro Bubble Tea', cat: 'Frappé & Boba', price: 21, desc: 'M 21 | L 23.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'boba-hami', name: 'Hami Melon Bubble Tea', cat: 'Frappé & Boba', price: 21, desc: 'M 21 | L 23.', img: FALLBACKS['Frappé & Boba'] },
+      { id: 'boba-matcha', name: 'Matcha Bubble Tea', cat: 'Frappé & Boba', price: 26, desc: 'M 26 | L 28.', img: FALLBACKS['Matcha & Ube'] },
+
+      // Hot Coffee & Chai
+      { id: 'hot-drip', name: "Dunkin' Original Coffee (Drip)", cat: 'Hot Coffee & Chai', price: 11, desc: 'S 11 | M 13 | L 15.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-amer', name: 'Americano', cat: 'Hot Coffee & Chai', price: 14, desc: 'S 14 | M 16 | L 18.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-latte', name: 'Latte / Cappuccino', cat: 'Hot Coffee & Chai', price: 16, desc: 'S 16 | M 18 | L 20.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-caramel', name: 'Caramel Macchiato', cat: 'Hot Coffee & Chai', price: 18, desc: 'S 18 | M 20 | L 22.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-wcm', name: 'White Chocolate Mocha', cat: 'Hot Coffee & Chai', price: 18, desc: 'S 18 | M 20 | L 22.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-spanish', name: 'Spanish Latte', cat: 'Hot Coffee & Chai', price: 20, badge: 'FAVORITE', desc: 'S 20 | M 22 | L 24.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-dulce', name: 'Dulce de Leche Latte', cat: 'Hot Coffee & Chai', price: 20, desc: 'S 20 | M 22 | L 24.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-flat', name: 'Flat White', cat: 'Hot Coffee & Chai', price: 17, desc: 'Smooth double-shot flat white.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-choc', name: 'Hot Chocolate', cat: 'Hot Coffee & Chai', price: 18, desc: 'S 18 | M 20 | L 22.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-chai', name: 'Signature / Masala Chai', cat: 'Hot Coffee & Chai', price: 11, desc: 'Freshly brewed aromatic chai.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-saffron', name: 'Signature Saffron Chai', cat: 'Hot Coffee & Chai', price: 13, desc: 'Rich saffron-infused chai.', img: FALLBACKS['Hot Coffee & Chai'] },
+      { id: 'hot-esp', name: 'Espresso (Single / Double)', cat: 'Hot Coffee & Chai', price: 11, desc: 'Single 11 | Double 13.', img: FALLBACKS['Hot Coffee & Chai'] },
+
+      // Iced Coffee
+      { id: 'iced-amer', name: 'Iced Americano', cat: 'Iced Coffee', price: 16, desc: 'M 16 | L 18.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-drip', name: 'Iced Drip Coffee', cat: 'Iced Coffee', price: 18, desc: 'M 18 | L 20.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-latte', name: 'Iced Latte', cat: 'Iced Coffee', price: 18, desc: 'M 18 | L 20.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-spanish', name: 'Iced Spanish Latte', cat: 'Iced Coffee', price: 22, badge: 'BESTSELLER', desc: 'M 22 | L 24.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-wcm', name: 'Iced White Choc Mocha', cat: 'Iced Coffee', price: 22, desc: 'M 22 | L 24.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-toffee', name: 'Iced Toffee Cloud Latte', cat: 'Iced Coffee', price: 20, badge: 'FESTIVE', desc: 'Limited-edition festive iced latte.', img: FALLBACKS['Iced Coffee'] },
+      { id: 'iced-chai', name: 'Iced Saffron Chai', cat: 'Iced Coffee', price: 19, desc: 'Chilled saffron chai over ice.', img: FALLBACKS['Iced Coffee'] },
+
+      // Rolls & Savory
+      { id: 'riri-coffee', name: 'Riri Coffee Roll', cat: 'Rolls & Savory', price: 11, badge: 'VIRAL', desc: 'Warm glazed cinnamon coffee roll.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'riri-chips', name: 'Riri Roll (Chips Oman Strawberry Honey)', cat: 'Rolls & Savory', price: 14, badge: 'NEW', desc: 'Viral sweet-and-savory Riri Roll drop.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'bunwich', name: "Dunkin' Bunwiches", cat: 'Rolls & Savory', price: 17, desc: 'Spicy Cheese, Chicken Tikka, or Turkey & Egg.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'sourdough', name: 'Sourdough Sandwiches', cat: 'Rolls & Savory', price: 23, desc: 'Spicy Cheese, Chicken Tikka, or Turkey & Cheese.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'wrap', name: 'Tortilla Wraps', cat: 'Rolls & Savory', price: 17, desc: 'Chicken Tikka, Turkey & Egg, or Spicy Cheese.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'bagel-cc', name: 'Cream Cheese Bagel', cat: 'Rolls & Savory', price: 17, desc: 'Toasted bagel with cream cheese.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'egg-sand', name: 'Egg Sandwich', cat: 'Rolls & Savory', price: 17, desc: 'Freshly made egg sandwich.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'bagel-2egg', name: 'Double Egg Bagel', cat: 'Rolls & Savory', price: 20, desc: 'Toasted bagel with double egg.', img: FALLBACKS['Rolls & Savory'] },
+      { id: 'crois-2egg', name: 'Double Egg Croissant', cat: 'Rolls & Savory', price: 20, desc: 'Buttery croissant with double egg.', img: FALLBACKS['Rolls & Savory'] },
+    ];
+
+    let activeCat = 'All';
+    let searchTerm = '';
+    let editPhotosMode = false;
+    let photoTargetId = null;
+    let customPhotos = JSON.parse(localStorage.getItem('dunkin_custom_photos') || '{}');
+    let cart = JSON.parse(localStorage.getItem('dunkin_cart') || '[]');
+
+    const menuGrid = document.getElementById('menuGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function renderMenu() {
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCat === 'All' || item.cat === activeCat;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      menuGrid.innerHTML = filtered.map(item => {
+        const src = customPhotos[item.id] || item.img || FALLBACKS[item.cat];
+        return `
+          <article class="glass rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] bg-black/40">
+              <img src="${src}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACKS[item.cat]}'" class="w-full h-full object-cover" />
+              ${item.badge ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-dOrange to-dPink text-[10px] font-bold text-white">${item.badge}</span>` : ''}
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/70 text-[11px] font-bold text-dGold">AED ${item.price}</span>
+              ${editPhotosMode ? `<button onclick="triggerPhotoUpload('${item.id}')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-dOrange text-white text-[11px] font-semibold shadow-lg">Change Photo</button>` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <p class="text-[10px] uppercase tracking-wider text-dOrange font-semibold mb-1">${item.cat}</p>
+              <h3 class="font-serif text-lg font-bold text-white leading-snug mb-1">${item.name}</h3>
+              <p class="text-xs text-white/60 mb-4 flex-1">${item.desc}</p>
+              <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <span class="text-xs text-white/50">Incl. 5% VAT</span>
+                <button onclick="addToCart('${item.id}')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-dOrange to-dPink text-white text-xs font-semibold hover:opacity-90">Add +</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      saveAndRenderCart();
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('dunkin_cart', JSON.stringify(cart));
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      cartCount.textContent = totalQty;
+      cartTotalEl.textContent = `AED ${totalPrice}`;
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p class="text-sm text-white/50 text-center py-8">Your bag is empty.</p>`;
+      } else {
+        cartItemsEl.innerHTML = cart.map(c => `
+          <div class="flex items-center justify-between gap-2 bg-white/5 rounded-xl p-3">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-white truncate">${c.name}</p>
+              <p class="text-xs text-dGold">AED ${c.price} × ${c.qty}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateQty('${c.id}', -1)" class="w-6 h-6 rounded-full bg-white/10 text-white text-xs">−</button>
+              <span class="text-xs font-bold w-4 text-center">${c.qty}</span>
+              <button onclick="updateQty('${c.id}', 1)" class="w-6 h-6 rounded-full bg-dOrange text-white text-xs">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const orderText = cart.map(c => `${c.qty}x ${c.name} (AED ${c.price * c.qty})`).join('\n') + `\nTotal: AED ${totalPrice} (incl. 5% VAT)`;
+      document.getElementById('waOrderBtn').href = `https://wa.me/?text=${encodeURIComponent("Dunkin' Al Zeina Order:\n" + orderText)}`;
+    }
+
+    function triggerPhotoUpload(id) {
+      photoTargetId = id;
+      document.getElementById('itemPhotoInput').click();
+    }
+
+    document.getElementById('itemPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !photoTargetId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customPhotos[photoTargetId] = reader.result;
+        localStorage.setItem('dunkin_custom_photos', JSON.stringify(customPhotos));
+        renderMenu();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-gradient-to-r', 'from-dOrange', 'to-dPink', 'text-white');
+          b.classList.add('bg-white/10', 'text-white/80');
+        });
+        btn.classList.remove('bg-white/10', 'text-white/80');
+        btn.classList.add('bg-gradient-to-r', 'from-dOrange', 'to-dPink', 'text-white');
+        renderMenu();
+      });
+    });
+
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchWrap').classList.toggle('hidden');
+      document.getElementById('searchInput').focus();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderMenu(); });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchTerm = '';
+      document.getElementById('searchInput').value = '';
+      renderMenu();
+    });
+    document.getElementById('editPhotosBtn').addEventListener('click', () => {
+      editPhotosMode = !editPhotosMode;
+      renderMenu();
+    });
+    document.getElementById('openCartBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.remove('hidden'));
+    document.getElementById('closeCartBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('hidden'));
+    document.getElementById('cartOverlay').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('hidden'));
+    document.getElementById('copyOrderBtn').addEventListener('click', () => {
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const text = cart.map(c => `${c.qty}x ${c.name} - AED ${c.price * c.qty}`).join('\n') + `\nTotal: AED ${total}`;
+      navigator.clipboard?.writeText(text);
+      alert('Order summary copied!');
+    });
+
+    const videoEl = document.getElementById('baristaVideo');
+    document.getElementById('videoPicker').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      videoEl.src = URL.createObjectURL(file);
+      videoEl.play();
+    });
+    document.querySelectorAll('.scene-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        videoEl.currentTime = Number(btn.dataset.time || 0);
+        videoEl.play();
+      });
+    });
+
+    renderMenu();
+    saveAndRenderCart();
+  </script>
+</body>
+</html>
